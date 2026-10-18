@@ -1,7 +1,6 @@
 package BancoMaster.Bank.domain.entity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Pattern;
 import lombok.*;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.GrantedAuthority;
@@ -48,8 +47,6 @@ public class User implements UserDetails {
 
     @OneToMany(mappedBy = "owner")
     private List<Pool> pools;
-
-
 
     @Transient
     private String token;

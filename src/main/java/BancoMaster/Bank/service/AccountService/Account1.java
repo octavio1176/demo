@@ -8,7 +8,6 @@ import BancoMaster.Bank.dto.AccountRequest.AccountRequest;
 import BancoMaster.Bank.dto.AccountRequest.DeleteAccountRequest;
 import BancoMaster.Bank.dto.AccountRequest.FindAccountByName;
 import BancoMaster.Bank.exception.AccountException.AccountLimitReachedException;
-import BancoMaster.Bank.exception.AccountException.AccountNameAlreadyExistException;
 import BancoMaster.Bank.exception.AccountException.AccountNotFoundException;
 import BancoMaster.Bank.exception.AccountException.BlankNameException;
 import BancoMaster.Bank.exception.UserException.UsernotfoundException;
@@ -33,7 +32,7 @@ public class Account1 {
     }
 
 
-    public void createAccount(String email, AccountRequest accountRequest){
+    public void createAccount(String email, @NonNull AccountRequest accountRequest){
 
         User user = userRepository.findByEmail(email)
                 .orElseThrow(UsernotfoundException::new);
@@ -57,8 +56,6 @@ public class Account1 {
         if (accounts.size()>=200){
             throw new AccountLimitReachedException();
         }
-
-
 
         Long  code = account.getAccountNumber();
 

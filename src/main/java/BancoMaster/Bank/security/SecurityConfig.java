@@ -1,6 +1,5 @@
 package BancoMaster.Bank.security;
 import BancoMaster.Bank.util.RateLimitFilter;
-import BancoMaster.Bank.util.RateLimiterService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -48,7 +47,6 @@ public class SecurityConfig {
 
                         (h-> h.requestMatchers("/api/register", "/api/login"
                                         , "/api/confirmation","/api/forgot-password","/api/reset-password")
-
                                 .permitAll().anyRequest().authenticated())
 
 
@@ -67,6 +65,7 @@ public class SecurityConfig {
     {
         return new BCryptPasswordEncoder();
     }
+
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception

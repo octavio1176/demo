@@ -46,9 +46,9 @@ public class PasswordResetService {
 
         passwordResetCodes.put(request.email(), new VerificationCode(code ));
 
-
-
         email.sendCode(request.email(), user.getFullName(), code);
+
+        System.out.println("CODE " + code);
 
     }
 

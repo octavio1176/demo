@@ -14,7 +14,6 @@ public class Email {
 
     private final JavaMailSender mailSender;
 
-
     @Async
     public void sendConfirmationCode(String toEmail, String userName, String code) {
         try {
@@ -33,6 +32,7 @@ public class Email {
             throw new RuntimeException("Falha ao enviar e-mail de confirmação", e);
         }
     }
+
     @Async
     public void sendCode(String toEmail, String userName , String code) {
         try {
