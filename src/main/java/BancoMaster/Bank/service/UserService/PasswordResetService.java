@@ -38,9 +38,7 @@ public class PasswordResetService {
         User user =userRepository.findByEmail(request.email())
                 .orElseThrow(UsernotfoundException::new);
 
-        if (user.getUserStatus()== UserStatus.ADMIN){
-            throw new RuntimeException("ACCESS DENIED");
-        }
+
 
         String code = RandomString.codeGenerator();
 
@@ -76,7 +74,6 @@ public class PasswordResetService {
         {
             throw new InvalidCodeException();
         }
-
 
 
         user.setPassword(passwordEncoder.encode(request.newPassword()));

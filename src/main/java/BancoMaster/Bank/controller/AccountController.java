@@ -4,6 +4,7 @@ import BancoMaster.Bank.dto.AccountRequest.AccountRequest;
 import BancoMaster.Bank.dto.AccountRequest.DeleteAccountRequest;
 import BancoMaster.Bank.dto.AccountRequest.FindAccountByName;
 import BancoMaster.Bank.service.AccountService.Account1;
+import jakarta.validation.Valid;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +24,7 @@ public class AccountController {
     }
 
     @PostMapping("/creatAccount")
-    public ResponseEntity<Void> creat(@NonNull Authentication authentication, @RequestBody AccountRequest accountRequest) {
+    public ResponseEntity<Void> creat(@NonNull Authentication authentication, @Valid  @RequestBody AccountRequest accountRequest) {
         String email = authentication.getName();
         account1.createAccount(email, accountRequest);
         return ResponseEntity.status(HttpStatus.CREATED).build();
@@ -38,27 +39,27 @@ public class AccountController {
 
     @GetMapping("listMyAccounts")
     @PreAuthorize("hasAuthority('ROLE_USER')")
-    public ResponseEntity<List<Account>> listMyAccounts(@NonNull Authentication authentication){
+    public ResponseEntity<List<Account>> listMyAccounts(@Valid  @NonNull Authentication authentication){
         String email = authentication.getName();
         return ResponseEntity.status(HttpStatus.OK).body(account1.listMyAccount(email));
     }
 
     @GetMapping("/findAccount")
     @PreAuthorize("hasAuthority('ROLE_USER')")
-    public ResponseEntity<Account> account(@RequestBody @NonNull DeleteAccountRequest deleteAccountRequest){
+    public ResponseEntity<Account> account( @Valid  @RequestBody @NonNull DeleteAccountRequest deleteAccountRequest){
         return ResponseEntity.ok().body(account1.Account(deleteAccountRequest.accountNumber()));
     }
 
     @DeleteMapping("/delete")
     @PreAuthorize("hasAuthority('ROLE_USER')")
-    public ResponseEntity<Void> delete( @RequestBody DeleteAccountRequest deleteAccountRequest){
+    public ResponseEntity<Void> delete( @Valid  @RequestBody DeleteAccountRequest deleteAccountRequest){
         account1.deleteAccount(deleteAccountRequest);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/findByName")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
-    public ResponseEntity<Account> findByName(@RequestBody FindAccountByName findAccountByName){
+    public ResponseEntity<List<Account>> findByName( @Valid @RequestBody FindAccountByName findAccountByName){
 
         return ResponseEntity.status(HttpStatus.OK).body(account1.findByName(findAccountByName));
     }
@@ -67,4 +68,5 @@ public class AccountController {
     public ResponseEntity<Boolean> elementos(){
         return ResponseEntity.status(HttpStatus.OK).body(account1.elementos());
     }
+
 }

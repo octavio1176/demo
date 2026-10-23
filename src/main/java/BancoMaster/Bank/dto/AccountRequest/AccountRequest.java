@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Pattern;
 public record AccountRequest(
         @Pattern(
                 regexp = "^[A-Z]+( [A-Z]+)*$",
-                message = "O nome deve conter apenas letras maiúsculas e sem caracteres especiais"
+                message = "O nome deve conter apenas letras maiusculas e sem caracteres especiais"
         )
         String name
 ) {

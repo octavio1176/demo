@@ -39,11 +39,9 @@ public class Account1 {
 
         List<User> user1 = userRepository.findAll();
 
-
         if (accountRequest.name().isBlank()){
             throw new BlankNameException();
         }
-
 
         if (elementos()){
             throw  new RuntimeException("BAD REQUEST");
@@ -90,9 +88,10 @@ public class Account1 {
 
     }
 
-    public Account findByName(@NonNull FindAccountByName findAccountByName){
-        return accountRepository.findByName(findAccountByName.name())
+    public  List<Account> findByName(@NonNull FindAccountByName findAccountByName){
+        return accountRepository.findAllByName(findAccountByName.name())
                 .orElseThrow(UsernotfoundException::new);
+
     }
 
     public List<Account>  listAccount(){
@@ -106,6 +105,7 @@ public class Account1 {
     }
 
     public boolean elementos(){
+
         List<Account> accounts = accountRepository.findAll();
 
         List<Long> list = accounts.stream().map(Account::getAccountNumber).toList();
@@ -113,6 +113,12 @@ public class Account1 {
         Set<Long> set = new HashSet<>(list);
 
         return !(list.size() == set.size());
+    }
+
+    private User user (String email){
+        return userRepository.findByEmail(email)
+                .orElseThrow(UsernotfoundException::new);
+
     }
 
 }
