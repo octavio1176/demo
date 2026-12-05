@@ -4,7 +4,6 @@ import BancoMaster.Bank.domain.repository.UserRepository;
 import BancoMaster.Bank.dto.signIn.LoginRequest;
 import BancoMaster.Bank.dto.signIn.LoginResponse;
 import BancoMaster.Bank.security.JwtService;
-import BancoMaster.Bank.util.Email;
 import org.jspecify.annotations.NonNull;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -17,14 +16,13 @@ public class AuthService {
    private  final AuthenticationManager authenticationManager;
    private final JwtService jwtService;
    private final UserRepository userRepository;
-   private final  Email email;
 
 
-    public AuthService(AuthenticationManager authenticationManager, JwtService jwtService, UserRepository userRepository, Email email) {
+    public AuthService(AuthenticationManager authenticationManager, JwtService jwtService, UserRepository userRepository) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.userRepository = userRepository;
-        this.email = email;
+
     }
 
     public LoginResponse login(@NonNull LoginRequest loginRequest) {
@@ -42,7 +40,7 @@ public class AuthService {
 
         userRepository.save(user);
 
-        email.sendWelcomeEmail(user.getEmail(), user.getFullName());
+
         return new LoginResponse(token);
     }
 

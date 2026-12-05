@@ -1,6 +1,5 @@
 package BancoMaster.Bank.service.UserService;
 import BancoMaster.Bank.domain.entity.User;
-import BancoMaster.Bank.domain.entity.UserStatus;
 import BancoMaster.Bank.domain.repository.UserRepository;
 import BancoMaster.Bank.dto.ForgotPassword.ForgotPasswordRequest;
 import BancoMaster.Bank.dto.ForgotPassword.ResetPasswordRequest;
@@ -37,8 +36,6 @@ public class PasswordResetService {
 
         User user =userRepository.findByEmail(request.email())
                 .orElseThrow(UsernotfoundException::new);
-
-
 
         String code = RandomString.codeGenerator();
 

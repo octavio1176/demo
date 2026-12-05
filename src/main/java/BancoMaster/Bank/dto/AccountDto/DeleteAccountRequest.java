@@ -1,4 +1,4 @@
-package BancoMaster.Bank.dto.AccountRequest;
+package BancoMaster.Bank.dto.AccountDto;
 
 public record DeleteAccountRequest(
         Long accountNumber

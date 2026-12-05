@@ -3,7 +3,7 @@ import BancoMaster.Bank.domain.entity.Account;
 import BancoMaster.Bank.domain.entity.AccountStatus;
 import BancoMaster.Bank.domain.entity.User;
 import BancoMaster.Bank.domain.repository.UserRepository;
-import BancoMaster.Bank.dto.AccountRequest.AccountRequest;
+import BancoMaster.Bank.dto.AccountDto.AccountRequest;
 import BancoMaster.Bank.exception.UserException.UsernotfoundException;
 import BancoMaster.Bank.util.RandomString;
 import org.jspecify.annotations.NonNull;

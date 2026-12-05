@@ -1,19 +1,19 @@
 package BancoMaster.Bank.controller;
 import BancoMaster.Bank.dto.ForgotPassword.ForgotPasswordRequest;
 import BancoMaster.Bank.dto.ForgotPassword.ResetPasswordRequest;
+import BancoMaster.Bank.dto.UserDto.UserResponse;
 import BancoMaster.Bank.dto.signIn.LoginRequest;
 import BancoMaster.Bank.dto.signIn.LoginResponse;
 import BancoMaster.Bank.dto.signup.ConfirmationRequest;
 import BancoMaster.Bank.dto.signup.UserRequest;
 import BancoMaster.Bank.dto.signup.signupResponse;
-import BancoMaster.Bank.service.UserService.AuthService;
-import BancoMaster.Bank.service.UserService.LogoutService;
-import BancoMaster.Bank.service.UserService.PasswordResetService;
-import BancoMaster.Bank.service.UserService.UserRegistrationService;
+import BancoMaster.Bank.service.UserService.*;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RequestMapping("api")
 @RestController
@@ -23,12 +23,15 @@ public class UserController {
     private final PasswordResetService passwordResetService;
     private final UserRegistrationService userRegistrationService;
     private final LogoutService logoutService;
+    private final UserService userService;
 
-    public UserController(AuthService authService, PasswordResetService passwordResetService, UserRegistrationService userRegistrationService, LogoutService logoutService) {
+    public UserController(AuthService authService, PasswordResetService passwordResetService, UserRegistrationService userRegistrationService, LogoutService logoutService,  UserService userService) {
         this.authService = authService;
         this.passwordResetService = passwordResetService;
         this.userRegistrationService = userRegistrationService;
         this.logoutService = logoutService;
+        this.userService = userService;
+
     }
 
     @PostMapping("/register")
@@ -45,6 +48,10 @@ public class UserController {
                 userRegistrationService.signUp(request.email(), request.code());
 
         return ResponseEntity.ok(response);
+    }
+    @GetMapping("findUsers")
+    public List<UserResponse> listAll(){
+        return userService.listAll();
     }
 
     @PostMapping("/login")
@@ -71,4 +78,6 @@ public class UserController {
         logoutService.logout(email);
         return ResponseEntity.ok().build();
     }
+
+
 }

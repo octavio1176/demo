@@ -4,14 +4,13 @@ import BancoMaster.Bank.domain.entity.User;
 import BancoMaster.Bank.domain.factory.AccountFactory;
 import BancoMaster.Bank.domain.repository.AccountRepository;
 import BancoMaster.Bank.domain.repository.UserRepository;
-import BancoMaster.Bank.dto.AccountRequest.AccountRequest;
-import BancoMaster.Bank.dto.AccountRequest.DeleteAccountRequest;
-import BancoMaster.Bank.dto.AccountRequest.FindAccountByName;
+import BancoMaster.Bank.dto.AccountDto.AccountRequest;
+import BancoMaster.Bank.dto.AccountDto.DeleteAccountRequest;
+import BancoMaster.Bank.dto.AccountDto.FindAccountByName;
 import BancoMaster.Bank.exception.AccountException.AccountLimitReachedException;
 import BancoMaster.Bank.exception.AccountException.AccountNotFoundException;
 import BancoMaster.Bank.exception.AccountException.BlankNameException;
 import BancoMaster.Bank.exception.UserException.UsernotfoundException;
-import BancoMaster.Bank.util.RandomString;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 import java.util.HashSet;
@@ -37,7 +36,6 @@ public class Account1 {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(UsernotfoundException::new);
 
-        List<User> user1 = userRepository.findAll();
 
         if (accountRequest.name().isBlank()){
             throw new BlankNameException();
@@ -49,21 +47,12 @@ public class Account1 {
 
         Account account = accountFactory.createAccount(email, accountRequest);
 
-
         List<Account> accounts = user.getAccounts();
         if (accounts.size()>=200){
             throw new AccountLimitReachedException();
         }
 
-        Long  code = account.getAccountNumber();
-
-        while (code == null || user1.contains(code) ) {
-            code = RandomString.accountNumberGenerator();
-        }
-
-        account.setAccountNumber(code);
         accountRepository.save(account);
-
     }
 
     public void createAccount(String email){
@@ -73,7 +62,6 @@ public class Account1 {
             throw  new RuntimeException("BAD REQUEST");
         }
     }
-
 
     public void deleteAccount( @NonNull  DeleteAccountRequest deleteAccountRequest){
         Account  account =accountRepository.findByAccountNumber(deleteAccountRequest.accountNumber())
@@ -99,8 +87,7 @@ public class Account1 {
     }
 
     public List<Account> listMyAccount(String email){
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(UsernotfoundException::new);
+        User user = userRepository.findByEmail(email).orElseThrow(UsernotfoundException::new);
         return user.getAccounts();
     }
 
@@ -115,10 +102,6 @@ public class Account1 {
         return !(list.size() == set.size());
     }
 
-    private User user (String email){
-        return userRepository.findByEmail(email)
-                .orElseThrow(UsernotfoundException::new);
 
-    }
 
 }

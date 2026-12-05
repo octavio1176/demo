@@ -1,8 +1,8 @@
 package BancoMaster.Bank.controller;
 import BancoMaster.Bank.domain.entity.Account;
-import BancoMaster.Bank.dto.AccountRequest.AccountRequest;
-import BancoMaster.Bank.dto.AccountRequest.DeleteAccountRequest;
-import BancoMaster.Bank.dto.AccountRequest.FindAccountByName;
+import BancoMaster.Bank.dto.AccountDto.AccountRequest;
+import BancoMaster.Bank.dto.AccountDto.DeleteAccountRequest;
+import BancoMaster.Bank.dto.AccountDto.FindAccountByName;
 import BancoMaster.Bank.service.AccountService.Account1;
 import jakarta.validation.Valid;
 import org.jspecify.annotations.NonNull;
@@ -30,7 +30,6 @@ public class AccountController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-
     @GetMapping("/list")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<List<Account>> listAccount(){
@@ -40,12 +39,13 @@ public class AccountController {
     @GetMapping("listMyAccounts")
     @PreAuthorize("hasAuthority('ROLE_USER')")
     public ResponseEntity<List<Account>> listMyAccounts(@Valid  @NonNull Authentication authentication){
+        var ola = authentication.getAuthorities();
+        System.out.println(ola);
         String email = authentication.getName();
         return ResponseEntity.status(HttpStatus.OK).body(account1.listMyAccount(email));
     }
 
     @GetMapping("/findAccount")
-    @PreAuthorize("hasAuthority('ROLE_USER')")
     public ResponseEntity<Account> account( @Valid  @RequestBody @NonNull DeleteAccountRequest deleteAccountRequest){
         return ResponseEntity.ok().body(account1.Account(deleteAccountRequest.accountNumber()));
     }
@@ -58,10 +58,10 @@ public class AccountController {
     }
 
     @GetMapping("/findByName")
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<List<Account>> findByName( @Valid @RequestBody FindAccountByName findAccountByName){
 
         return ResponseEntity.status(HttpStatus.OK).body(account1.findByName(findAccountByName));
+
     }
 
     @GetMapping("/elemento")
