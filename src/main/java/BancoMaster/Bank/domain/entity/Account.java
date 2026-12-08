@@ -29,11 +29,12 @@ public class Account {
 
 
     @Column(nullable = false)
-    @Pattern(regexp = "^[A-Z]+$", message = "So sao permtidas letras maiusculas")
+    //@Pattern(regexp = "^[A-Z]+$", message = "So sao permtidas letras maiusculas")
     private String name;
 
     @Enumerated(EnumType.STRING)
     private AccountStatus accountStatus;
+
 
 
     @Column(name = "created_at", updatable = false)

@@ -2,6 +2,7 @@ package BancoMaster.Bank.domain.factory;
 import BancoMaster.Bank.domain.entity.User;
 import BancoMaster.Bank.domain.entity.UserStatus;
 import BancoMaster.Bank.dto.signup.UserRequest;
+import org.jspecify.annotations.NonNull;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -15,7 +16,7 @@ public class UserFactory {
         this.passwordEncoder=passwordEncoder;
     }
 
-    public User create(UserRequest userRequest){
+    public User create(@NonNull UserRequest userRequest){
         return User.builder()
                 .fullName(userRequest.name())
                 .email(userRequest.email())
@@ -24,5 +25,4 @@ public class UserFactory {
                 .password(passwordEncoder.encode(userRequest.password()))
                 .build();
     }
-
 }
